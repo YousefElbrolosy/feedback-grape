@@ -65,18 +65,22 @@ class FgResult(NamedTuple):
     final_purity: jnp.ndarray | None
     """
     Final purity of the optimized control.
+    None if the optimization goal excludes purity.
     """
     final_fidelity: jnp.ndarray | None
     """
     Final fidelity of the optimized control.
+    None if the optimization goal excludes fidelity.
     """
     fidelity_each_timestep: list[jnp.ndarray]
     """
     Fidelity of the optimized control along each timestep and batch.
+    An empty list if the optimization goal excludes fidelity.
     """
     purity_each_timestep: list[jnp.ndarray]
     """
     Purity of the optimized control along each timestep and batch.
+    An empty list if the optimization goal excludes purity.
     """
     reward_history: jnp.ndarray | None = None
     """
